@@ -10,6 +10,8 @@ import CreateOrder, {
 import Order, { loader as orderLoader } from './features/order/Order';
 import AppLayout from './ui/AppLayout';
 
+import { action as updateOrderAction } from './features/order/UpdateOrder';
+
 const router = createBrowserRouter([
   {
     element: <AppLayout />,
@@ -23,7 +25,12 @@ const router = createBrowserRouter([
         element: <CreateOrder />,
         action: createOrderAction,
       },
-      { path: '/order/:orderId', element: <Order />, loader: orderLoader },
+      {
+        path: '/order/:orderId',
+        element: <Order />,
+        loader: orderLoader,
+        action: updateOrderAction,
+      },
     ],
   },
 ]);
